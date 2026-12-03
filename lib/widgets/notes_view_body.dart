@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nots_app/widgets/custom_note_item.dart';
 import 'package:nots_app/widgets/custom_view.dart';
+import 'package:nots_app/widgets/notes_list_view.dart';
 
 class NotesViewBody extends StatelessWidget {
   const NotesViewBody({super.key});
@@ -10,9 +11,16 @@ class NotesViewBody extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(
-        children: [SizedBox(height: 50), const CustomAppBar(), NoteItem()],
+        children: [
+          SizedBox(height: 50),
+          const CustomAppBar(),
+          Expanded(
+            child: const NotesListView(),
+          ),
+        ],
       ),
     );
   }
 }
+
 
