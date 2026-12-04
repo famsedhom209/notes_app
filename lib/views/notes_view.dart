@@ -35,7 +35,16 @@ class AddNoteBottomSheet extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 32),
-          const CustomTextField(),
+          const CustomTextField(
+            hint: 'Enter your Title',
+            maxLines: 1,
+          ),
+          const SizedBox(height: 16),
+          const CustomTextField(
+   
+            hint: 'Enter your content',
+            maxLines: 5,
+          ),
         ],
       ),
     );
