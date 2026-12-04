@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nots_app/widgets/custom_note_item.dart';
 import 'package:nots_app/widgets/custom_view.dart';
 import 'package:nots_app/widgets/notes_list_view.dart';
 
@@ -13,7 +12,7 @@ class NotesViewBody extends StatelessWidget {
       child: Column(
         children: [
           SizedBox(height: 50),
-          const CustomAppBar(),
+          const CustomAppBar(title: 'Notes', icon: Icons.search),
           Expanded(
             child: const NotesListView(),
           ),
