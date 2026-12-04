@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nots_app/widgets/add_note_bottom.dart';
 import 'package:nots_app/widgets/custom_text_field.dart';
 import 'package:nots_app/widgets/notes_view_body.dart';
 
@@ -11,7 +12,9 @@ class NotesView extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           showModalBottomSheet(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             context: context,
             builder: (context) {
               return const AddNoteBottomSheet();
@@ -25,28 +28,5 @@ class NotesView extends StatelessWidget {
   }
 }
 
-class AddNoteBottomSheet extends StatelessWidget {
-  const AddNoteBottomSheet({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        children: [
-          const SizedBox(height: 32),
-          const CustomTextField(
-            hint: 'Enter your Title',
-            maxLines: 1,
-          ),
-          const SizedBox(height: 16),
-          const CustomTextField(
-   
-            hint: 'Enter your content',
-            maxLines: 5,
-          ),
-        ],
-      ),
-    );
-  }
-}
+
