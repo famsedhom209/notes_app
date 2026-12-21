@@ -13,6 +13,7 @@ class NoteModelAdapter extends TypeAdapter<NoteModel> {
   @override
   NoteModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
+    //بتقرأ عدد الحقول الموجودة في البيانات المخزنة. 
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };

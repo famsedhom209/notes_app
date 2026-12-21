@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nots_app/widgets/custom_view.dart';
 import 'package:nots_app/widgets/notes_list_view.dart';
-
+//مسؤول عن ترتيب وعرض عناصر الشاشة.
 class NotesViewBody extends StatelessWidget {
   const NotesViewBody({super.key});
 

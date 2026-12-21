@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nots_app/widgets/custom_note_item.dart';
+//المسؤول عن بناء قائمة الملاحظات.
 class NotesListView extends StatelessWidget {
   const NotesListView({super.key});
 
