@@ -1,52 +1,41 @@
 import 'package:flutter/material.dart';
-import 'package:nots_app/widgets/custom_botton.dart';
-import 'package:nots_app/widgets/custom_text_field.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nots_app/cubits/notes_cubit.dart';
+import 'package:nots_app/widgets/add_note_form.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 //مسؤول عن شكل النافذة والمسافات والتمرير.
-class AddNoteBottomSheet extends StatelessWidget {
+class AddNoteBottomSheet extends StatefulWidget {
   const AddNoteBottomSheet({super.key});
+
+  @override
+  State<AddNoteBottomSheet> createState() => _AddNoteBottomSheetState();
+}
+
+class _AddNoteBottomSheetState extends State<AddNoteBottomSheet> {
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: SingleChildScrollView(child: AddNoteForm()),
-    );
-  }
-}
-//مسؤول عن حقول إدخال البيانات والتعامل معاها
-class AddNoteForm extends StatefulWidget {
-  const AddNoteForm({super.key});
-
-  @override
-  State<AddNoteForm> createState() => _AddNoteFormState();
-}
- class _AddNoteFormState extends State<AddNoteForm> {
-  final GlobalKey<FormState> formKey = GlobalKey();
-  AutovalidateMode autovalidateMode =AutovalidateMode.disabled;
-   //بنجهز متغيرين علشان نخزن فيهم البيانات اللي المستخدم هيكتبها.
-  String? title,subtitle;
-  Widget build(BuildContext context) {
-    return Form(
-      key: formKey,
-      autovalidateMode: autovalidateMode,
-      child: Column(
-        children: [
-          const SizedBox(height: 32),
-           CustomTextField(
-            onSaved: (value){
-              title = value;
-            },
-            hint: 'Enter your Title', maxLines: 1),
-          const SizedBox(height: 16),
-           CustomTextField(
-            onSaved: (value){
-              subtitle = value;
-            },
-            hint: 'Enter your content', maxLines: 5),
-      
-          const CustomButton(),
-          SizedBox(height: 16),
-        ],
+      child: SingleChildScrollView(
+        child: BlocConsumer<NotesCubit, NotesState>(
+          listener: (context, state) {
+            if (state is AddNoteFailure) {
+              print('failed${state.errMessage}');
+            }
+            if (state is AddNoteSuccess) {
+              Navigator.pop(context);
+            }
+            // TODO: implement listener
+          },
+          builder: (context, state) {
+            return ModalProgressHUD(
+              inAsyncCall: state is AddNoteLoading ? true : false,
+              child: AddNoteForm(),
+            );
+          },
+        ),
       ),
     );
   }
