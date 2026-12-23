@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:nots_app/cubits/notes_cubit.dart';
+import 'package:nots_app/cubits/add_notes_cubit.dart';
 import 'package:nots_app/widgets/add_note_form.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+
 //مسؤول عن شكل النافذة والمسافات والتمرير.
 class AddNoteBottomSheet extends StatefulWidget {
   const AddNoteBottomSheet({super.key});
@@ -16,9 +17,10 @@ class _AddNoteBottomSheetState extends State<AddNoteBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: SingleChildScrollView(
+    return BlocProvider(
+      create: (context) => NotesCubit(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: BlocConsumer<NotesCubit, NotesState>(
           listener: (context, state) {
             if (state is AddNoteFailure) {
@@ -31,8 +33,10 @@ class _AddNoteBottomSheetState extends State<AddNoteBottomSheet> {
           },
           builder: (context, state) {
             return ModalProgressHUD(
+              
               inAsyncCall: state is AddNoteLoading ? true : false,
-              child: AddNoteForm(),
+              
+              child: const SingleChildScrollView(child: AddNoteForm()),
             );
           },
         ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:nots_app/cubits/notes_cubit.dart';
+import 'package:nots_app/cubits/add_notes_cubit.dart';
 import 'package:nots_app/models/note_model.dart';
 import 'package:nots_app/views/notes_view.dart';
 import 'package:nots_app/views/simple_bloc_observer.dart';
@@ -11,7 +11,7 @@ void main() async {
   Hive.registerAdapter(NoteModelAdapter());
   Bloc.observer = SimpleBlocObserver();
   await Hive.initFlutter();
-  await Hive.openBox(kNotesBox);
+  await Hive.openBox<NoteModel> (kNotesBox);
   runApp(const NotesApp());
 }
 

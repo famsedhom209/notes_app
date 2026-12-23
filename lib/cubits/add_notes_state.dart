@@ -1,8 +1,8 @@
-part of 'notes_cubit.dart';
+part of 'add_notes_cubit.dart';
 
 abstract class NotesState {}
 
-class NotesInitial extends NotesState {}
+class AddNotesInitial extends NotesState {}
 
 class AddNoteLoading extends NotesState {}
 

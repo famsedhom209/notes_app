@@ -1,20 +1,22 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+//ظيفته مراقبة اللي بيحصل داخلBloc وCubit 
 class SimpleBlocObserver implements BlocObserver {
   @override
   void onChange(BlocBase<dynamic> bloc, Change<dynamic> change) {
-    debugPrint('chang = ${change}');
-    // TODO: implement onChange
+    debugPrint('chang = $change');
+    // TODO: implement onChange تتنفذ لما حالة الـ Cubit تتغير.
   }
 
   @override
   void onClose(BlocBase<dynamic> bloc) {
+    debugPrint('close = $bloc');
     // TODO: implement onClose
   }
 
   @override
   void onCreate(BlocBase<dynamic> bloc) {
+    debugPrint('create = $bloc');
     // TODO: implement onCreate
   }
 
